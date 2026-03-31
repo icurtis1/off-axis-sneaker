@@ -5,6 +5,7 @@ interface ShoeControlPanelProps {
   onPositionChange: (x: number, y: number, z: number) => void;
   onScaleChange: (scale: number) => void;
   onRotationChange: (x: number, y: number, z: number) => void;
+  onParallaxStrengthChange: (strength: number) => void;
   initialPosition: { x: number; y: number; z: number };
   initialScale: number;
   initialRotation: { x: number; y: number; z: number };
@@ -14,6 +15,7 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
   onPositionChange,
   onScaleChange,
   onRotationChange,
+  onParallaxStrengthChange,
   initialPosition,
   initialScale,
   initialRotation
@@ -21,6 +23,7 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
   const [position, setPosition] = useState(initialPosition);
   const [scale, setScale] = useState(initialScale);
   const [rotation, setRotation] = useState(initialRotation);
+  const [parallaxStrength, setParallaxStrength] = useState(1.5);
   const [isCollapsed, setIsCollapsed] = useState(true);
 
   useEffect(() => {
@@ -131,6 +134,23 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
                 step="0.01"
                 value={rotation.y}
                 onChange={(e) => handleRotationChange('y', parseFloat(e.target.value))}
+                className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
+              />
+            </div>
+
+            <div className="pt-2 border-t border-gray-600">
+              <label className="text-xs block mb-1">Parallax: {parallaxStrength.toFixed(1)}</label>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                step="0.1"
+                value={parallaxStrength}
+                onChange={(e) => {
+                  const v = parseFloat(e.target.value);
+                  setParallaxStrength(v);
+                  onParallaxStrengthChange(v);
+                }}
                 className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
               />
             </div>

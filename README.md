@@ -120,12 +120,16 @@ The application extracts head position from facial landmarks using:
 - **Exponential moving average** smoothing with configurable factor (default: 0.3)
 - **Clamping** to prevent extreme values from causing visual artifacts
 
-Sensitivity can be adjusted in `src/utils/headPose.ts`:
+### Parallax Strength
+
+The parallax effect intensity is controlled by the `movementScale` parameter in `src/utils/offAxisCamera.ts` (default: `1.5`). You can adjust it in real time using the "Parallax" slider in the control panel (top left), or change the default in code:
+
 ```typescript
-strengthX: 4  // Horizontal movement multiplier
-strengthY: 3  // Vertical movement multiplier
-strengthZ: 2  // Depth movement multiplier
+// In OffAxisCamera constructor — default movementScale
+private movementScale: number = 1.5;
 ```
+
+Higher values amplify head movement → more dramatic parallax. Lower values make it subtler. The slider ranges from 0 to 5.
 
 ### Future Enhancements
 

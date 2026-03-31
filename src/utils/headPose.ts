@@ -70,17 +70,3 @@ export class HeadPoseTracker {
     this.smoothedPose = { x: 0.5, y: 0.5, z: 1 };
   }
 }
-
-export function headPoseToCamera(
-  headPose: HeadPose,
-  strengthX: number = 3,
-  strengthY: number = 3,
-  strengthZ: number = 4,
-  baseZ: number = 8
-): { x: number; y: number; z: number } {
-  const cameraX = (0.5 - headPose.x) * strengthX;
-  const cameraY = (0.5 - headPose.y) * strengthY;
-  const cameraZ = baseZ - (headPose.z - 1) * strengthZ;
-
-  return { x: cameraX, y: cameraY, z: cameraZ };
-}

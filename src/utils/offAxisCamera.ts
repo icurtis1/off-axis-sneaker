@@ -15,6 +15,7 @@ export class OffAxisCamera {
   private screenHeightWorld: number;
   private nearPlane: number = 0.05;
   private farPlane: number = 1000;
+  private movementScale: number = 1.5;
 
   constructor(camera: THREE.PerspectiveCamera, calibration: CalibrationData) {
     this.camera = camera;
@@ -34,13 +35,12 @@ export class OffAxisCamera {
 
   headPoseToWorldPosition(headPose: HeadPose): HeadPositionWorld {
     const worldScale = 0.01;
-    const movementScale = 1.5;
 
     const normalizedX = headPose.x;
     const normalizedY = headPose.y;
 
-    const headXWorld = -(normalizedX - 0.5) * this.screenWidthWorld * movementScale;
-    const headYWorld = -(normalizedY - 0.5) * this.screenHeightWorld * movementScale;
+    const headXWorld = -(normalizedX - 0.5) * this.screenWidthWorld * this.movementScale;
+    const headYWorld = -(normalizedY - 0.5) * this.screenHeightWorld * this.movementScale;
 
     const baseDistance = this.calibration.viewingDistanceCm * worldScale;
     const depthScale = 1.0 / headPose.z;
@@ -94,6 +94,10 @@ export class OffAxisCamera {
     const worldPos = this.headPoseToWorldPosition(headPose);
     this.setCameraPosition(worldPos);
     this.updateProjectionMatrix(worldPos);
+  }
+
+  setMovementScale(scale: number): void {
+    this.movementScale = scale;
   }
 
   getScreenDimensions(): { width: number; height: number } {

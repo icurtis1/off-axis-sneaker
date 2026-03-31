@@ -266,6 +266,10 @@ export class ThreeSceneManager {
     return { x: 0, y: -0.628, z: 0 };
   }
 
+  setParallaxStrength(scale: number): void {
+    this.offAxisCamera.setMovementScale(scale);
+  }
+
   private animate = (): void => {
     if (!this.isRunning) return;
 
