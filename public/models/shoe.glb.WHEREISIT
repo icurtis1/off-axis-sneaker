@@ -1,0 +1,7 @@
+This file is not checked into git because it's a large binary.
+
+Source URL:
+https://stackblitz.com/storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTEwNTg2MTU4LCJwdXIiOiJibG9iX2lkIn19--abdd1f48b65a1af924c744d95c5513544510782b/shoe.glb
+
+It is downloaded automatically when you run `npm run dev` or `npm run build`.
+You can also run `bash scripts/download-models.sh` manually.

@@ -77,9 +77,9 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
               <label className="text-xs block mb-1">Position X: {position.x.toFixed(3)}</label>
               <input
                 type="range"
-                min="-1"
-                max="1"
-                step="0.01"
+                min="-0.2"
+                max="0.2"
+                step="0.001"
                 value={position.x}
                 onChange={(e) => handlePositionChange('x', parseFloat(e.target.value))}
                 className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
@@ -90,9 +90,9 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
               <label className="text-xs block mb-1">Position Y: {position.y.toFixed(3)}</label>
               <input
                 type="range"
-                min="-1"
-                max="1"
-                step="0.01"
+                min="-0.15"
+                max="0.15"
+                step="0.001"
                 value={position.y}
                 onChange={(e) => handlePositionChange('y', parseFloat(e.target.value))}
                 className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
@@ -103,9 +103,9 @@ const ShoeControlPanel: React.FC<ShoeControlPanelProps> = ({
               <label className="text-xs block mb-1">Position Z: {position.z.toFixed(3)}</label>
               <input
                 type="range"
-                min="-2"
-                max="1"
-                step="0.01"
+                min="-0.35"
+                max="0.05"
+                step="0.001"
                 value={position.z}
                 onChange={(e) => handlePositionChange('z', parseFloat(e.target.value))}
                 className="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-white"
