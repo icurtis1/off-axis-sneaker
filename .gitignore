@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Downloaded binary models (fetched by scripts/download-models.sh)
+public/models/shoe.glb

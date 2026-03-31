@@ -145,6 +145,12 @@ function App() {
     }
   };
 
+  const handleParallaxStrengthChange = (strength: number) => {
+    if (threeViewRef.current) {
+      threeViewRef.current.setParallaxStrength(strength);
+    }
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
       if (threeViewRef.current) {
@@ -181,6 +187,7 @@ function App() {
           onPositionChange={handleShoePositionChange}
           onScaleChange={handleShoeScaleChange}
           onRotationChange={handleShoeRotationChange}
+          onParallaxStrengthChange={handleParallaxStrengthChange}
           initialPosition={shoePosition}
           initialScale={shoeScale}
           initialRotation={shoeRotation}
